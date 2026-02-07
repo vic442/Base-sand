@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title SandToken
+ * @dev Secure ERC20 implementation for the first community Sand on Base.
+ */
+contract SandToken is ERC20, ERC20Burnable, Ownable {
+
+    // Initial supply: 3,000,000,000 SAND (Matches The Sandbox total supply)
+    constructor(address initialOwner) 
+        ERC20("Sand", "SAND") 
+        Ownable(initialOwner) 
+    {
+        _mint(initialOwner, 3000000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Optional: Allows owner to mint more if needed (e.g., for staking rewards).
+     * Remove this function to make the supply strictly capped.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
